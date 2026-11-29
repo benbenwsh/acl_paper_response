@@ -2,7 +2,7 @@ We thank all reviewers for their constructive feedback. Below we address shared 
 
 ## 1. Does TCS improve calibration? (bbZK, xBTW)
 
-bbZK asks about calibration and xBTW about practical utility. We ran preliminary experiments on 1,000 questions: TCS on the top-10 confidence-direction components, at all generated positions, with negative α to lower the VC of these overconfident models. ECE and Brier are computed on samples whose answer is preserved under steering (judged by xVerify), so the confidence still refers to the original answer.
+We ran preliminary experiments on 500 held-out questions, spanning all confidence levels rather than only those beyond the high/low thresholds: TCS on the top-10 confidence-direction components, at all generated positions, with negative α to lower VC of these overconfident models. ECE and Brier are computed on samples whose answer is preserved under steering (judged by xVerify), so the confidence still refers to the original answer.
 
 **Mistral-7B**
 
@@ -27,7 +27,7 @@ TCS reduces ECE by up to **45.8%** for Mistral (α = −0.7) and **56.7%** for G
 
 No prior method is a like-for-like baseline: existing activation-based methods (App. A.3) need a confidence template or single readout position, a separate confidence stage, or target hesitation rather than explicit VC, and none measures answer preservation. We therefore compare with single-layer residual steering (our Table 1 baseline), tuning α. Its best is α = −0.6 for both models: ECE 0.196 / Brier 0.257 (Mistral) and ECE 0.094 / Brier 0.152 (Gemma). TCS improves on it in ECE for both models and in Brier for Mistral, and matches it in Brier for Gemma.
 
-On utility (xBTW): TCS leaves the model's knowledge unchanged but makes stated confidence a more reliable signal of whether to trust an answer. Unlike post-hoc calibration of parsed outputs, it needs no parsing or known positions.
+On utility (xBTW): TCS leaves the model's knowledge unchanged but makes stated confidence a more reliable signal of whether to trust an answer. Unlike post-hoc calibration, it needs no parsing.
 
 We omitted these as they warrant a dedicated study (e.g. adaptive steering, or injecting Platt-scaled confidence into component outputs) and we did not want to overclaim. We will add them to the appendix.
 
