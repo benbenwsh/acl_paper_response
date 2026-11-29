@@ -1,7 +1,3 @@
-Final responses
-
-# General Response
-
 We thank all reviewers for their constructive feedback. Below we address shared concerns and highlight overlooked contributions.
 
 ## 1. Does TCS improve calibration? (bbZK, xBTW)
