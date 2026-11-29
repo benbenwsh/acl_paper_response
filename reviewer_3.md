@@ -1,4 +1,4 @@
-Thank you for the review and the constructive suggestions. Several points are also covered in the general response.
+Thank you for the detailed review. Several points are also addressed in the general response.
 
 **W1. Scope of models, datasets and outputs**
 

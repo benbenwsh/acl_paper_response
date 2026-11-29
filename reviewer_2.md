@@ -1,4 +1,4 @@
-Thank you for the thoughtful questions. Several points are also covered in the general response.
+Thank you for the detailed review. Several points are also addressed in the general response.
 
 **W1. Side effects and scalability**
 

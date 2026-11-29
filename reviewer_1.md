@@ -1,10 +1,10 @@
-Thank you for the detailed review and the concrete suggestions. We address each point below.
+Thank you for the detailed review. We address each point below.
 
 **W1. Answer preservation**
 
 We agree that "minimal impact" in the abstract and Sec. 7 overstates this, especially on MATH, and will revise it to "largely preserves" and state the trade-off.
 
-Table C.3 uses α = 1 for every setting on purpose: a fixed, strong intervention makes interference visible and comparable across settings. It is not the operating point for practical use. For calibration (general response), the best α is around −0.6, a much weaker intervention than α = 1.
+Table C.3 uses α = 1 for every setting on purpose: a fixed, strong intervention makes interference visible and comparable across settings. It is not the operating point for practical use. For calibration (general response), the best α is around −0.6, a weaker intervention than α = 1.
 
 SAP counts unparseable outputs as 0, so it is a lower bound on preservation. We will report parsing failures and genuine semantic changes separately. To compare methods at matched confidence shifts, we will add SAP against VC change across α for both TCS and residual steering.
 
