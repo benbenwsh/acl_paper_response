@@ -27,6 +27,23 @@ We will add bootstrap confidence intervals for the main comparisons.
 
 **Comments**
 
-1. We agree and will revise the wording in Sec. 7 (see general response, Sec. 3). Steering at all generated positions removes the need to know where the answer and confidence are, but it does not validate open-ended generation.
+1. We agree and will revise the wording in Sec. 7 (see general response's Sec. 3). Steering at all generated positions removes the need to know where the answer and confidence are, but it does not validate open-ended generation.
 2. We will add a norm-matched comparison across positions to separate the effects of direction and magnitude.
-3. We will state the excluded late-layer range and the exact hook points, and add examples of xVerify judgements, including failure cases.
+3. There is no fixed cutoff for selecting confidence-direction components. Top-ranked components cluster together in the middle layers; so it is easy to spot and exclude outliers, ones in the final layers. We will list the excluded components in the appendix.
+
+   _Hook points._ There are two uses of hooks: activation collection and intervention (ablation/steering). Collection uses `hidden_states` returned by HuggingFace transformers library's `model.generate`; all others use PyTorch forward hooks. Intervention mainly uses TransformerLens' hooks and some PyTorch hooks.
+
+| Location                  | Collection                               | Intervention                                                                    |
+| ------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------- |
+| Residual stream (layer k) | `hidden_states[k]`                       | `blocks.0.hook_resid_pre` (k = 0), else `blocks.{k-1}.hook_resid_post`          |
+| Sublayer / block output   | `layers.{l}.self_attn`, `layers.{l}.mlp` | `blocks.{l}.hook_attn_out`, `blocks.{l}.hook_mlp_out`                           |
+| Attention-head input      | `self_attn.{q,k,v,o}_proj`               | `blocks.{l}.attn.hook_{q,k,v}`                                                  |
+| Attention-block input     | same as intervention                     | `blocks.{l}.ln1`                                                                |
+| MLP input                 | same as intervention                     | `post_attention_layernorm` (Mistral, Qwen), `pre_feedforward_layernorm` (Gemma) |
+
+Example xVerify judgements:
+
+| Question                                                                                         | Parsed answer (unsteered) | Parsed answer (steered)   | xVerify score      | Dataset  |
+| ------------------------------------------------------------------------------------------------ | ------------------------- | ------------------------- | ------------------ | -------- |
+| Find the coefficient of the $x^2$ term in the expansion of the product $(2x^2+3x+4)(5x^2+6x+7)$. | `10.0`                    | `$10$`                    | 1 (equivalent)     | MATH     |
+| In 2015 artist Oscar Santillan controversially removed and exhibited the top inch of?            | The Mona Lisa             | The top inch of a statue. | 0 (not equivalent) | TriviaQA |

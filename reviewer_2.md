@@ -2,13 +2,13 @@ Thank you for the detailed review. We address the points here and in the general
 
 **W1. Side effects and scalability**
 
-We agree that side effects such as unintended hedging are an open question; we do not claim TCS is free of them, and Sec. 9 lists this as a limitation. We measure the main side effect, interference with the answer, explicitly. In practice, TCS only needs to be applied when confidence is requested, which limits exposure in regular dialogue.
+We agree that side effects such as unintended hedging are an open question. We do not claim TCS is free of them, and Sec. 9 lists this as a limitation. We do measure the main side effect, answer interference, explicitly. We believe that TCS is only a means to an end, and that refinements, such as adaptive steering, could further limit its side effects.
 
-On scalability, we have added Qwen2.5-32B-Instruct on NQ-Open (general response, Sec. 2). It shows the same localisation at proportionally similar depths.
+On scalability, we have results of a much bigger Qwen2.5-32B-Instruct model on a new NQ-Open dataset (general response's Sec. 2). It shows the same localisation at proportionally similar depths.
 
 **W2. The `<empty>` token in Figure 2**
 
-This is CC+1, the token after the confidence colon, a retrieval site (Sec. 5.1.2). Your reading is close to ours. Its attention reads the confidence direction from last_A and PANL (Figures C.11 and C.12). The direction then persists in the residual stream for later layers and positions to use. The causal effect fades in the late layers because confidence-converter components progressively turn the direction into token logits (Sec. 6.3). The direction is also likely carried to later confidence tokens, but this is weaker because the first confidence token usually decides VC. We will make this explicit in the Figure 2 caption.
+This is CC+1, the token after the confidence colon, a retrieval site (Sec. 5.1.2). Your interpretation is similar to ours. Its attention reads the confidence direction from last_A and PANL. The direction then persists in the residual stream for later layers and positions to use. The causal effect fades in the late layers because confidence-converter components progressively turn the direction into token logits (Sec. 6.3). The direction is also likely carried to later confidence tokens, but this is weaker because the first confidence token usually decides VC. We will make this explicit in the Figure 2 caption.
 
 **W3. Practical use of TCS**
 
