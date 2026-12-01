@@ -25,7 +25,7 @@ Yes. We ran preliminary experiments on 500 held-out questions, spanning all conf
 
 TCS reduces ECE by up to **45.8%** for Mistral (α = −0.7) and **56.7%** for Gemma (α = −0.5), and Brier score by up to **29.4%** and **29.8%** respectively.
 
-We once again use single-layer residual steering as baseline. It performs as well as TCS: it is weaker on Mistral (best ECE 0.193, Brier 0.237) but stronger on Gemma (best ECE 0.071, Brier 0.147). This is expected, as both methods steer along the same confidence direction. What distinguishes TCS is that it has smaller answer interference.
+We once again use single-layer residual steering as baseline. It performs as well as TCS, with neither consistently better: it is weaker on Mistral (best ECE 0.193, Brier 0.237) but stronger on Gemma (best ECE 0.071, Brier 0.147). This is expected, as both methods steer along the same confidence direction. What distinguishes TCS is that it has smaller answer interference.
 
 These results show that TCS has tremendous practical utility, as it also improves calibration substantially. We omitted the calibration results before as we believe that it can be improved with further refinement, e.g. adaptive steering. So, we mark it as future work, which requires detailed study.
 

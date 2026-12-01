@@ -2,7 +2,7 @@ Thank you for the detailed review. We have conducted additional experiments on a
 
 **W1. Scope of models, datasets and outputs**
 
-_Models and datasets._ We have added the much larger Qwen2.5-32B-Instruct and a harder NQ-Open dataset (general response's Sec. 2). We now have 3 model families of varying sizes, slightly different architecture (e.g. norm placements) and differnet model family. The three datasets also are of different question types, difficulties, and elicit varying length of responses. Still, the same localisation holds.
+_Models and datasets._ We have added the much larger Qwen2.5-32B-Instruct and a harder NQ-Open dataset (general response's Sec. 2). We now have 3 model families of varying sizes, slightly different architecture (e.g. norm placements) and different model family. The three datasets also are of different question types, difficulties, and elicit varying length of responses. Still, the same localisation holds.
 
 _Structured outputs._ We discuss it in general response's Sec. 3. The use of structured output instead of open-ended generation is because of automation and quantitative evaluation. The setting of TCS, where it transfers across expression formats and is applied at all generated positions, is a good enough approximation of the open-ended generation, albeit not entirely the same.
 
