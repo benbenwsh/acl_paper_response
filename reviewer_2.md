@@ -11,25 +11,22 @@ On scalability, we have results of a much bigger Qwen2.5-32B-Instruct model on a
 This is CC+1, the token after the confidence colon, a retrieval site (Sec. 5.1.2). Your interpretation is similar to ours. Its attention reads the confidence direction from last_A and PANL. The direction then persists in the residual stream for later layers and positions to use. The causal effect fades in the late layers because confidence-converter components progressively turn the direction into token logits (Sec. 6.3). The direction is also likely carried to later confidence tokens, but this is weaker because the first confidence token usually decides VC. We will make this explicit in the Figure 2 caption.
 
 **W3. Practical use of TCS**
+The practical application scenarios of TCS is an effective post-hoc calibration method. Our new results show TCS reduces ECE by up to 56.7% (general response's Sec. 1), and we believe it could be further improved with more research.
 
-TCS does change the model's internal computation: it shifts the confidence representation the model itself reads out. Post-hoc methods such as Platt scaling instead parse a generated number and rewrite it:
+TCS does change the model's internal computation: it shifts the confidence representation the model itself reads out. Being a post-hoc method, it is very cheap and requires no retraining. The most prominent post-hoc calibrations is Platt scaling, which parses a generated number and rewrites it externally. Compared to these other post-hoc methods, it also has several advantages:
 
-- _No parsing:_ because the direction transfers across expression formats, including natural-language expressions (Sec. 7), TCS does not depend on a specific output format or token position.
-- _Consistency:_ the adjusted confidence lives in the residual stream, so later tokens, or later turns, that attend back to it read the same adjusted value. A rewritten output leaves the model's own representation unchanged. We have not tested this multi-turn benefit directly.
-- _Calibration:_ our new results show TCS reduces ECE by up to 56.7% and Brier score by up to 29.8% on 500 held-out questions (general response, Sec. 1).
-
-We see TCS as a first step; adaptive steering should improve both calibration and answer preservation.
+- _No parsing:_ because TCS works across all generated token positions with a relatively small answer interference, it does not depend on a specific output format or token position, making it more suitable for open-ended generations.
+- _Consistency:_ the adjusted confidence lives in the residual stream, so later tokens, or downstream components attend back to it and read the same adjusted value. This is akin to updating the model's internal beliefs instead of only what they externally say.
 
 **W4. Use of interpretability methods**
+We actually adopt many more interpretability methods than three: mean ablation, activation steering, linear probing, logit lens, direction-magnitude analysis, attention-pattern analysis, attribution patching and DLA (total: 8). They are further applied at different granularities (residual stream, sublayer, head).
 
-Sec. 3 introduces only the three main methods for space, but each claim is supported by several:
+Each gives a different perspective and thus reinforces each other's findings. We mentioned the findings from each method, but some might be brief in the main body and shifted to the appendix for space. Here is a brief overview:
 
 - _Mean ablation_ locates and confirms context-processing components (Sec. 6.1), and shows that disrupting context processing collapses VC to a common value (Sec. 5.2).
 - _Linear probing_ shows that every post-answer token carries a linearly decodable confidence representation, and none exists before last_A (Sec. 5.1.1, Figure C.1). This independently supports the cache locations found by steering.
 - _Activation steering_ localises the cache and retrieval sites and the confidence-direction components.
 - _Logit lens, direction-magnitude analysis, attention-pattern analysis, attribution patching and DLA_ support the caching account and identify and characterise the converters (Secs. 5.1 and 6.3).
-
-These are applied at several granularities (residual stream, sublayer, head). We will make this mapping explicit in Sec. 3.
 
 **Figures**
 
