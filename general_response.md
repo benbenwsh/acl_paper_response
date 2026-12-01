@@ -1,8 +1,8 @@
-We thank all reviewers for their constructive feedback. Below we address shared concerns and highlight overlooked contributions.
+We thank all reviewers. We have conducted additional calibration experiments and tested Qwen2.5-32B-Instruct on NQ-Open. We clarify our scope below and will update our manuscript accordingly.
 
 ## 1. Does TCS improve calibration? (bbZK, xBTW)
 
-Yes. We ran preliminary experiments on 500 held-out questions, spanning all confidence levels rather than only those beyond the high/low thresholds. As these models are overconfident, we apply TCS to the top-10 confidence-direction components with negative α, subtracting a fraction of the confidence direction. ECE and Brier are computed on samples whose answer is preserved under steering (judged by xVerify), so the confidence still refers to the original answer.
+Yes. We ran preliminary experiments on 500 held-out questions, spanning all confidence levels. As these models are overconfident, we apply TCS to the top-10 confidence-direction components with negative α, subtracting a fraction of the confidence direction. ECE and Brier are computed on samples whose answer is preserved under steering (judged by xVerify), so the confidence still refers to the original answer.
 
 **Mistral-7B**
 
@@ -49,10 +49,10 @@ The same pattern appears: ablating the earliest layers disrupts VC most (context
 
 ## 3. Structured vs. open-ended outputs (swEn, bbZK)
 
-We use structured outputs as they let us automate the quantitative evaluation. Steering at all generated token positions across different expression formats do approximate open-ended generation well, albeit not entirely the same. We will update the manuscript to clarify that it shows potential in open-ended generation, but not a validation of it.
+We use structured outputs as they let us automate the quantitative evaluation. Steering at all generated token positions across different expression formats do approximate open-ended generation well, albeit not entirely the same. Our results therefore show potential for open-ended generation rather than a full validation of it, and we will make this scope explicit in the manuscript.
 
 ## 4. Contributions that may have been overlooked
 
-- **VC collapses to a common value when context processing is disrupted (Sec. 5.2).** This is an interesting finding from mean-ablation (addressing xBTW), and provides part of the causal link from context processing (bbZK). The new Qwen2.5-32B-Instruct shows the same pattern. To our knowledge, this is the first mechanistic evidence complementing ADVICE (Seo et al., 2026), which shows that VC should depend on the answer. We found that without the question–answer context, the model falls back to a default confidence rather than a low one.
+- **VC collapses to a common value when context processing is disrupted (Sec. 5.2).** This is an interesting finding from mean-ablation (addressing xBTW), and provides part of the causal link from context processing (bbZK). To our knowledge, this is the first mechanistic evidence complementing ADVICE (Seo et al., 2026), which shows that VC should depend on the answer. We found that without the question–answer context, the model falls back to a default confidence rather than a low one.
 - **How a confidence direction is converted into output tokens (Sec. 6.3).** This stage has never been studied for VC and is under-studied beyond it. If similar converters exist beyond VC, the implications for mechanistic interpretability could be huge.
 - **TCS transfers across expression formats (Sec. 7).** A steering vector from TriviaQA with the numeric prompt also controls VC on natural-language expressions. To our knowledge, this has not been shown before and matters in practice (xBTW). Interventions on converters or confidence tokens need parsing and fixed positions, whereas TCS acts on a format-independent direction, so it is likely to extend to open-ended generation, which we leave to rigorous future work.

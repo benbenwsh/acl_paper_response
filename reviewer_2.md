@@ -1,8 +1,8 @@
-Thank you for the detailed review. We address the points here and in the general response.
+Thank you for the detailed review. We have conducted additional experiments on a larger model (Qwen2.5-32B-Instruct) and on calibration, and the results confirm our localisation findings and demonstrate the practical value of TCS. We clarify the role of the `<empty>` token and the range of interpretability methods we use, and will update our manuscript accordingly.
 
 **W1. Side effects and scalability**
 
-We agree that side effects such as unintended hedging are an open question. We do not claim TCS is free of them, and Sec. 9 lists this as a limitation. We do measure the main side effect, answer interference, explicitly. We believe that TCS is only a means to an end, and that refinements, such as adaptive steering, could further limit its side effects.
+Side effects such as unintended hedging are an interesting open question, which Sec. 9 already identifies. Our evaluation focuses on the main side effect, answer interference, which we measure explicitly. We believe that TCS is only a means to an end, and that refinements, such as adaptive steering, could further limit its side effects.
 
 On scalability, we have results of a much bigger Qwen2.5-32B-Instruct model on a new NQ-Open dataset (general response's Sec. 2). It shows the same localisation at proportionally similar depths.
 

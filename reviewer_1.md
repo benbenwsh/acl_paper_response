@@ -1,33 +1,31 @@
-Thank you for the detailed review. We address each point below.
+Thank you for the review. New held-out calibration experiments (general response) show TCS has an even smaller answer interference than Table C.3 suggests. We clarify splits, component selection and hook points below.
 
 **W1. Answer preservation**
 
-<!-- Maybe remove this one -->
+TCS achieves the highest average specificity score in every setting (Table C.3), though it varies across settings. We will integrate this nuance by describing TCS as "largely preserving" the answer and reporting the trade-off.
 
-We agree that "minimal impact" in the abstract and Sec. 7 overstates this, especially on MATH, and will revise it to "largely preserves" and state the trade-off.
+Table C.3 uses α = 1 for every setting on purpose. A fixed, strong intervention makes interference visible and comparable across settings. In practice, intervention is weaker as it uses a smaller α (new calibration experiments in general response suggests α=-0.6).
 
-Table C.3 uses α = 1 for every setting on purpose: a fixed, strong intervention makes interference visible and comparable across settings. It is not the operating point for practical use. For calibration (general response), the best α is around −0.6, a weaker intervention than α = 1.
-
-We will report parsing failures and genuine semantic changes separately. To compare methods at matched confidence shifts, we will add SAP against VC change across α for both TCS and residual steering.
+We will report parsing failures and genuine semantic changes separately. To compare methods at matched confidence shifts, we will add SAP against VC change across α.
 
 **W2. Same-confidence ablation**
 
-You are right that mean replacement does not preserve each example's projection onto the confidence direction. Our evidence that context-processing components do not act mainly through the direction is that steering them along it has little effect on VC (Sec. 7), unlike confidence-direction components. Still, we will narrow the claim to: these components are necessary for VC and do not primarily act through the confidence direction. We will also add a projection-preserving ablation, which restores each example's projection after mean replacement.
+Mean ablation does not entirely preserve each example's projection onto the confidence direction. However, the fact that activation steering context-processing components has little effect on VC (Fig. 2a) and that linear probing at those early layers do not show much decrease in loss (Fig. C.1) reinforce the results of mean ablation, confirming that they do not act through a confidence direction. Following your suggestion, we will reword and narrow the scope of ablation. We will also add projection-preserving ablation.
 
 **W3. Splits and selection**
 
-We agree B.4 is too vague and will list all experiments that use the split here.
+We clarify the split used at each stage below, and will add these details to B.4.
 
 - _Component localisation (all three families):_ 90/10 split over questions. The 90% is used to compute steering vectors and rank components, and the held-out 10% to confirm them against random baselines. Random baselines use the same 10% to be fair.
 - _TCS:_ the steering vector and component ranking come from the 90% TriviaQA split. For evaluations on TriviaQA, we once again report on the held-out 10%. For evaluations on MATH, we use 100% of its data to maximise data usage, since all questions are unseen.
 
-Experiments other than linear probing, component localisation and TCS do not use a train-test split.
+Other experiments do not use the split.
 
 We will add bootstrap confidence intervals for the main comparisons.
 
 **Comments**
 
-1. We agree and will revise the wording in Sec. 7 (see general response's Sec. 3). Steering at all generated positions removes the need to know where the answer and confidence are, but it does not validate open-ended generation.
+1. We clarify this in general response's Sec. 3, and will align the wording in Sec. 7 with Sec. 9. Steering at all generated positions approximates open-ended generation, but does not entirely validate it.
 2. We will add a norm-matched comparison across positions to separate the effects of direction and magnitude.
 3. There is no fixed cutoff for selecting confidence-direction components. Top-ranked components cluster together in the middle layers; so it is easy to spot and exclude outliers, ones in the final layers. We will list the excluded components in the appendix.
 

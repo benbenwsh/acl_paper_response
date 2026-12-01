@@ -1,4 +1,4 @@
-Thank you for the detailed review. We address the points here and in the general response.
+Thank you for the detailed review. We have conducted additional experiments on a larger model (Qwen2.5-32B-Instruct), a new dataset (NQ-Open) and calibration, and the results confirm that our findings generalise and demonstrate that TCS improves calibration. We clarify our design choices (structured outputs, greedy decoding, data splits) below, and will update our manuscript accordingly.
 
 **W1. Scope of models, datasets and outputs**
 
