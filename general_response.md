@@ -51,7 +51,7 @@ The same pattern appears: ablating the earliest layers disrupts VC most (context
 
 ## 3. Structured vs. open-ended outputs (swEn, bbZK)
 
-We will revise the confusing wording in Sec. 7. Structured outputs let us quantify VC and answer preservation precisely and approximate real use well. Our claim is narrower: TCS needs no knowledge of where the answer or confidence appears. This is a step towards open-ended generation, not a validation of it (Sec. 9).
+We use structured outputs as they let us automate the quantitative evaluation. Steering at all generated token positions across different expression formats do approximate open-ended generation well, albeit not being entirely the same. We will update the manuscript to clarify that it shows potential in open-ended generation, but not a validation of it.
 
 ## 4. Contributions that may have been overlooked
 

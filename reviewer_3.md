@@ -2,17 +2,17 @@ Thank you for the detailed review. We address the points here and in the general
 
 **W1. Scope of models, datasets and outputs**
 
-_Models and datasets._ We have added Qwen2.5-32B-Instruct on NQ-Open (general response, Sec. 2). This is a third model family, a larger scale and a harder dataset, and the same localisation holds.
+_Models and datasets._ We have added the much larger Qwen2.5-32B-Instruct and a harder NQ-Open dataset (general response's Sec. 2). We now have 3 model families of varying sizes, slightly different architecture (e.g. norm placements) and differnet model family. The three datasets also are of different question types, difficulties, and elicit varying length of responses. Still, the same localisation holds.
 
-_Structured outputs._ This is a fair point, and we discuss it in general response Sec. 3. Within structured outputs, we show that the confidence direction, and therefore TCS, transfers across expression formats, from numeric probabilities to natural-language expressions. TCS is also applied at all generated positions, so it does not rely on fixed token positions.
+_Structured outputs._ We discuss it in general response's Sec. 3. The use of structured output instead of open-ended generation is because of automation and quantitative evaluation. The setting of TCS, where it transfers across expression formats and is applied at all generated positions, is a good enough approximation of the open-ended generation, albeit not entirely the same.
 
-_Greedy decoding._ This was a deliberate choice for our causal experiments. Each question is generated many times: with and without intervention, and across intervention strengths. Greedy decoding means any change in VC or the answer comes from the intervention, not from sampling noise. Under sampling, we could not separate the two without many more samples per condition.
+_Greedy decoding._ This was a deliberate choice. Each question is generated many times: with and without intervention, and across intervention strengths. Greedy decoding means any change in VC or the answer comes from the intervention, not from sampling noise.
 
 _Disjoint examples._ Component localisation uses a 90/10 split over questions: rankings and steering vectors come from the 90%, and confirmation uses the held-out 10%. TCS uses the steering vector and rankings from TriviaQA, so its MATH evaluation shares no examples with selection. The new calibration results use 500 held-out questions. Full details are in our response to Reviewer swEn.
 
 **W2. Calibration**
 
-We agree that shifting VC alone does not show it becomes more reliable. Our new results measure this directly against answer correctness: TCS reduces ECE and Brier score for both models and matches or beats single-layer residual steering (general response, Sec. 1).
+We agree that shifting VC alone does not show it becomes more reliable. Our new results measure this directly against answer correctness: TCS reduces ECE and Brier score for both models and matches or beats single-layer residual steering (general response's Sec. 1).
 
 The main goal of this paper is mechanistic: to identify the components behind VC. TCS shows how these insights can be turned into a controllable intervention, and the calibration results give a first look at its practical value. Making it a robust calibration method needs substantial further work. One promising direction is to train a small layer that rescales the output of the confidence-direction components and injects it back, effectively a learned, internal version of Platt scaling. We think this deserves a dedicated paper, which we hope to publish.
 
