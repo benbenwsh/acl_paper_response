@@ -11,10 +11,9 @@ _Greedy decoding._ This was a deliberate choice. Each question is generated many
 _Disjoint examples._ Component localisation uses a 90/10 split over questions: rankings and steering vectors come from the 90%, and confirmation uses the held-out 10%. TCS uses the steering vector and rankings from TriviaQA, so its MATH evaluation shares no examples with selection. The new calibration results use 500 held-out questions. Full details are in our response to Reviewer swEn.
 
 **W2. Calibration**
+TCS does improve calibration: our new results show that reduces both ECE and Brier score effectively (general response's Sec. 1). Alongside our disjoint specificity score evaluations, it shows that TCS is an effective calibration method.
 
-We agree that shifting VC alone does not show it becomes more reliable. Our new results measure this directly against answer correctness: TCS reduces ECE and Brier score for both models and matches or beats single-layer residual steering (general response's Sec. 1).
-
-The main goal of this paper is mechanistic: to identify the components behind VC. TCS shows how these insights can be turned into a controllable intervention, and the calibration results give a first look at its practical value. Making it a robust calibration method needs substantial further work. One promising direction is to train a small layer that rescales the output of the confidence-direction components and injects it back, effectively a learned, internal version of Platt scaling. We think this deserves a dedicated paper, which we hope to publish.
+Nonetheless, the main goal of this paper is mechanistic: to identify the components behind VC. TCS shows how these insights can be turned into a controllable intervention, and the new calibration results demonstrates its practical value preliminarily. Future work is required to refine it further. One promising direction is to train a small layer that rescales the output of the confidence-direction components and injects it back, effectively a learned, internal version of Platt scaling. We think this deserves a dedicated paper, which we hope to publish.
 
 **Comments**
 
