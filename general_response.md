@@ -2,7 +2,7 @@ We thank all reviewers for their constructive feedback. Below we address shared 
 
 ## 1. Does TCS improve calibration? (bbZK, xBTW)
 
-Yes. We ran preliminary experiments on 500 held-out questions, spanning all confidence levels rather than only those beyond the high/low thresholds. Our calibration involves subtracting a fraction of the confidence direction from activations, using the methodology of TCS. This is because most models are overconfident. We perform TCS on the top-10 confidence-direction components. ECE and Brier are computed on samples whose answer is preserved under steering (judged by xVerify), so the confidence still refers to the original answer.
+Yes. We ran preliminary experiments on 500 held-out questions, spanning all confidence levels rather than only those beyond the high/low thresholds. As these models are overconfident, we apply TCS to the top-10 confidence-direction components with negative α, subtracting a fraction of the confidence direction. ECE and Brier are computed on samples whose answer is preserved under steering (judged by xVerify), so the confidence still refers to the original answer.
 
 **Mistral-7B**
 
@@ -25,11 +25,9 @@ Yes. We ran preliminary experiments on 500 held-out questions, spanning all conf
 
 TCS reduces ECE by up to **45.8%** for Mistral (α = −0.7) and **56.7%** for Gemma (α = −0.5), and Brier score by up to **29.4%** and **29.8%** respectively.
 
-We once again use single-layer residual steering as our baseline. Its best is α = −0.6 for both models: ECE 0.196 / Brier 0.257 (Mistral) and ECE 0.094 / Brier 0.152 (Gemma). TCS improves on it in ECE for both models and in Brier for Mistral, and matches it in Brier for Gemma.
+We once again use single-layer residual steering as baseline. It performs as well as TCS: it is weaker on Mistral (best ECE 0.193, Brier 0.237) but stronger on Gemma (best ECE 0.071, Brier 0.147). This is expected, as both methods steer along the same confidence direction. What distinguishes TCS is that it has smaller answer interference.
 
-Therefore, TCS has tremendous practical utility as it calibrates effectively, amongst other advantages (addressing xBTW).
-
-We omitted the calibration results as we strongly believe that they could be improved further, such as by adopting techniques like adaptive steering. Therefore, we mark it as future work, which requires detailed study.
+These results show that TCS has tremendous practical utility, as it also improves calibration substantially. We omitted the calibration results before as we believe that it can be improved with further refinement, e.g. adaptive steering. So, we mark it as future work, which requires detailed study.
 
 ## 2. Scalability to larger models and datasets (xBTW, bbZK)
 
@@ -51,10 +49,10 @@ The same pattern appears: ablating the earliest layers disrupts VC most (context
 
 ## 3. Structured vs. open-ended outputs (swEn, bbZK)
 
-We use structured outputs as they let us automate the quantitative evaluation. Steering at all generated token positions across different expression formats do approximate open-ended generation well, albeit not being entirely the same. We will update the manuscript to clarify that it shows potential in open-ended generation, but not a validation of it.
+We use structured outputs as they let us automate the quantitative evaluation. Steering at all generated token positions across different expression formats do approximate open-ended generation well, albeit not entirely the same. We will update the manuscript to clarify that it shows potential in open-ended generation, but not a validation of it.
 
 ## 4. Contributions that may have been overlooked
 
-- **VC collapses to a common value when context processing is disrupted (Sec. 5.2).** This is an interesting finding from mean-ablation (addressing xBTW), and provides part of the causal link from context processing (bbZK). The new Qwen-2.5-32B-Instruct shows the same pattern. To our knowledge, this is the first mechanistic evidence complementing ADVICE (Seo et al., 2026), which shows that VC should depend on the answer. We found that without the question–answer context, the model falls back to a default confidence rather than a low one.
-- **How a confidence direction is converted into output tokens (Sec. 6.3).** This stage has never been studied for VC and is under-studied beyond it. Implication to the field of mechanistic interpretability is large if converters generalise across other domains outside VC.
+- **VC collapses to a common value when context processing is disrupted (Sec. 5.2).** This is an interesting finding from mean-ablation (addressing xBTW), and provides part of the causal link from context processing (bbZK). The new Qwen2.5-32B-Instruct shows the same pattern. To our knowledge, this is the first mechanistic evidence complementing ADVICE (Seo et al., 2026), which shows that VC should depend on the answer. We found that without the question–answer context, the model falls back to a default confidence rather than a low one.
+- **How a confidence direction is converted into output tokens (Sec. 6.3).** This stage has never been studied for VC and is under-studied beyond it. If similar converters exist beyond VC, the implications for mechanistic interpretability could be huge.
 - **TCS transfers across expression formats (Sec. 7).** A steering vector from TriviaQA with the numeric prompt also controls VC on MATH and natural-language expressions, only slightly less well. This is new and matters in practice (xBTW): interventions on converters or confidence tokens need parsing and fixed positions, whereas TCS acts on a format-independent direction, so it is likely to extend to open-ended generation, which we leave to rigorous future work.
